@@ -17,7 +17,7 @@ else
   git clone --depth 1 --filter=blob:none --sparse \
     https://github.com/affaan-m/everything-claude-code.git "$ECC_DIR"
   cd "$ECC_DIR"
-  git sparse-checkout set skills agents commands CHANGELOG.md
+  git sparse-checkout set --skip-checks skills agents commands CHANGELOG.md
   cd - > /dev/null
 fi
 
