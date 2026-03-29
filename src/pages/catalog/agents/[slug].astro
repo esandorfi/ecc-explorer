@@ -12,6 +12,8 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+const slug = entry.data.slug || entry.id;
+const sourceUrl = `https://github.com/affaan-m/everything-claude-code/blob/main/agents/${slug}.md`;
 
 const modelColors: Record<string, string> = {
   opus: 'var(--sl-color-orange)',
@@ -40,6 +42,7 @@ try {
     <span class="meta-badge" style={`--badge-color: ${modelColors[model] || 'var(--sl-color-gray-3)'}`}>
       {model}
     </span>
+    <a href={sourceUrl} class="source-link" target="_blank" rel="noopener">View source on GitHub</a>
   </div>
   <p class="detail-description">{entry.data.description}</p>
 
@@ -113,4 +116,11 @@ try {
     text-decoration: none;
   }
   .detail-back a:hover { text-decoration: underline; }
+  .source-link {
+    margin-left: auto;
+    font-size: 0.8rem;
+    color: var(--sl-color-gray-3);
+    text-decoration: none;
+  }
+  .source-link:hover { color: var(--sl-color-accent); }
 </style>

@@ -12,6 +12,8 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+const slug = entry.data.slug || entry.id;
+const sourceUrl = `https://github.com/affaan-m/everything-claude-code/blob/main/skills/${slug}/SKILL.md`;
 ---
 
 <StarlightPage
@@ -23,6 +25,7 @@ const { Content } = await render(entry);
   <div class="detail-meta">
     <span class="meta-badge skill-badge">Skill</span>
     {entry.data.origin && <span class="meta-badge origin-badge">{entry.data.origin}</span>}
+    <a href={sourceUrl} class="source-link" target="_blank" rel="noopener">View source on GitHub</a>
   </div>
   <p class="detail-description">{entry.data.description}</p>
   <hr />
@@ -75,5 +78,14 @@ const { Content } = await render(entry);
   }
   .detail-back a:hover {
     text-decoration: underline;
+  }
+  .source-link {
+    margin-left: auto;
+    font-size: 0.8rem;
+    color: var(--sl-color-gray-3);
+    text-decoration: none;
+  }
+  .source-link:hover {
+    color: var(--sl-color-accent);
   }
 </style>

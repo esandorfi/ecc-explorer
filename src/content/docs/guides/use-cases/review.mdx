@@ -10,7 +10,7 @@ description: Scenario walkthroughs for code review workflows.
 ### Step 1: General review
 > "Is this code ready to merge?"
 
-**Tool:** `/code-review` (command) invokes `code-reviewer` agent (Sonnet)
+**Tool:** [`/code-review`](https://github.com/affaan-m/everything-claude-code/blob/main/commands/code-review.md) (command) invokes [`code-reviewer`](https://github.com/affaan-m/everything-claude-code/blob/main/agents/code-reviewer.md) agent (Sonnet)
 
 | | |
 |---|---|
@@ -20,7 +20,7 @@ description: Scenario walkthroughs for code review workflows.
 ### Step 2: Language-specific review
 > "Check the Python code specifically for type hints and Pythonic patterns."
 
-**Tool:** `python-reviewer` agent (Sonnet) - invoke directly or via `/python-review`
+**Tool:** [`python-reviewer`](https://github.com/affaan-m/everything-claude-code/blob/main/agents/python-reviewer.md) agent (Sonnet) - invoke directly or via `/python-review`
 
 | | |
 |---|---|
@@ -30,7 +30,7 @@ description: Scenario walkthroughs for code review workflows.
 ### Step 3: Security-focused review
 > "This touches authentication - check it for vulnerabilities."
 
-**Tool:** `security-reviewer` agent
+**Tool:** [`security-reviewer`](https://github.com/affaan-m/everything-claude-code/blob/main/agents/security-reviewer.md) agent
 
 | | |
 |---|---|
@@ -46,7 +46,7 @@ description: Scenario walkthroughs for code review workflows.
 ### Step 1: TypeScript-specific review
 > "Review this TypeScript PR for type safety and async correctness."
 
-**Tool:** `typescript-reviewer` agent (Sonnet)
+**Tool:** [`typescript-reviewer`](https://github.com/affaan-m/everything-claude-code/blob/main/agents/typescript-reviewer.md) agent (Sonnet)
 
 | | |
 |---|---|

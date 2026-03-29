@@ -10,7 +10,7 @@ description: Scenario walkthroughs for build fixing and pre-merge verification.
 ### Step 1: Fix the build
 > "The build is failing with 12 type errors."
 
-**Tool:** `/build-fix` (command) invokes `build-error-resolver` agent (Sonnet)
+**Tool:** [`/build-fix`](https://github.com/affaan-m/everything-claude-code/blob/main/commands/build-fix.md) (command) invokes [`build-error-resolver`](https://github.com/affaan-m/everything-claude-code/blob/main/agents/build-error-resolver.md) agent (Sonnet)
 
 | | |
 |---|---|
@@ -38,7 +38,7 @@ description: Scenario walkthroughs for build fixing and pre-merge verification.
 ### Step 1: Full verification loop
 > "Run all checks before I submit this PR."
 
-**Tool:** `verification-loop` skill guides a 6-phase check
+**Tool:** [`verification-loop`](https://github.com/affaan-m/everything-claude-code/blob/main/skills/verification-loop/SKILL.md) skill guides a 6-phase check
 
 | Phase | Check | What it catches |
 |-------|-------|-----------------|
@@ -63,7 +63,7 @@ description: Scenario walkthroughs for build fixing and pre-merge verification.
 ### Step 1: Set up regression guards
 > "How do I prevent AI-generated code from breaking existing functionality?"
 
-**Tool:** `ai-regression-testing` skill
+**Tool:** [`ai-regression-testing`](https://github.com/affaan-m/everything-claude-code/blob/main/skills/ai-regression-testing/SKILL.md) skill
 
 | | |
 |---|---|

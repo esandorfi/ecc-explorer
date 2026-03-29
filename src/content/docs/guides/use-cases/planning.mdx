@@ -12,7 +12,7 @@ description: Scenario walkthroughs for architecture and planning tools.
 ### Step 1: Create the plan
 > "I need to build a JWT authentication system with refresh tokens. Where do I start?"
 
-**Tool:** `/plan` (command) invokes `planner` agent (Opus)
+**Tool:** [`/plan`](https://github.com/affaan-m/everything-claude-code/blob/main/commands/plan.md) (command) invokes [`planner`](https://github.com/affaan-m/everything-claude-code/blob/main/agents/planner.md) agent (Opus)
 
 | | |
 |---|---|
@@ -22,7 +22,7 @@ description: Scenario walkthroughs for architecture and planning tools.
 ### Step 2: Design the architecture
 > "Should I use a separate auth service or embed it in the main API?"
 
-**Tool:** `architect` agent (Opus)
+**Tool:** [`architect`](https://github.com/affaan-m/everything-claude-code/blob/main/agents/architect.md) agent (Opus)
 
 | | |
 |---|---|
@@ -32,7 +32,7 @@ description: Scenario walkthroughs for architecture and planning tools.
 ### Step 3: Record the decision
 > "We chose embedded auth - I want to document why"
 
-**Tool:** `architecture-decision-records` skill
+**Tool:** [`architecture-decision-records`](https://github.com/affaan-m/everything-claude-code/blob/main/skills/architecture-decision-records/SKILL.md) skill
 
 | | |
 |---|---|
@@ -50,7 +50,7 @@ description: Scenario walkthroughs for architecture and planning tools.
 ### Step 1: Blueprint the project
 > "This migration will take multiple sessions - help me plan across them"
 
-**Tool:** `blueprint` skill + `/plan` command
+**Tool:** [`blueprint`](https://github.com/affaan-m/everything-claude-code/blob/main/skills/blueprint/SKILL.md) skill + [`/plan`](https://github.com/affaan-m/everything-claude-code/blob/main/commands/plan.md) command
 
 | | |
 |---|---|
@@ -60,7 +60,7 @@ description: Scenario walkthroughs for architecture and planning tools.
 ### Step 2: Set up AI-assisted workflow
 > "My team of 4 will use Claude Code for this - how should we coordinate?"
 
-**Tool:** `agentic-engineering` skill
+**Tool:** [`agentic-engineering`](https://github.com/affaan-m/everything-claude-code/blob/main/skills/agentic-engineering/SKILL.md) skill
 
 | | |
 |---|---|
