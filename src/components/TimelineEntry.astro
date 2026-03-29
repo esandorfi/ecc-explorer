@@ -1,0 +1,116 @@
+---
+interface Section {
+  title: string;
+  items: string[];
+}
+
+interface Props {
+  version: string;
+  date: string;
+  highlights: string[];
+  sections: Section[];
+}
+
+const { version, date, highlights, sections } = Astro.props;
+---
+
+<div class="timeline-entry">
+  <div class="timeline-node"></div>
+  <div class="timeline-card">
+    <div class="timeline-header">
+      <h3 class="timeline-version">{version}</h3>
+      <span class="timeline-date">{date}</span>
+    </div>
+
+    {highlights.length > 0 && (
+      <div class="timeline-highlights">
+        <ul>
+          {highlights.map((h) => <li set:html={h} />)}
+        </ul>
+      </div>
+    )}
+
+    {sections.map((section) => (
+      <details class="timeline-section">
+        <summary>{section.title} ({section.items.length})</summary>
+        <ul>
+          {section.items.map((item) => <li set:html={item} />)}
+        </ul>
+      </details>
+    ))}
+  </div>
+</div>
+
+<style>
+  .timeline-entry {
+    position: relative;
+    padding-left: 2.5rem;
+    padding-bottom: 2rem;
+  }
+  .timeline-node {
+    position: absolute;
+    left: -0.45rem;
+    top: 0.35rem;
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 50%;
+    background: var(--sl-color-accent);
+    border: 2px solid var(--sl-color-bg);
+    z-index: 1;
+  }
+  .timeline-card {
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+    background: var(--sl-color-bg-nav);
+  }
+  .timeline-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+  }
+  .timeline-version {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--sl-color-white);
+  }
+  .timeline-date {
+    font-size: 0.85rem;
+    color: var(--sl-color-gray-3);
+  }
+  .timeline-highlights ul {
+    margin: 0 0 0.75rem 0;
+    padding-left: 1.25rem;
+  }
+  .timeline-highlights li {
+    color: var(--sl-color-gray-1);
+    margin-bottom: 0.25rem;
+    font-size: 0.9rem;
+  }
+  .timeline-section {
+    border-top: 1px solid var(--sl-color-gray-6);
+    padding-top: 0.5rem;
+    margin-top: 0.5rem;
+  }
+  .timeline-section summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--sl-color-gray-2);
+    padding: 0.25rem 0;
+  }
+  .timeline-section summary:hover {
+    color: var(--sl-color-white);
+  }
+  .timeline-section ul {
+    margin: 0.5rem 0 0 0;
+    padding-left: 1.25rem;
+  }
+  .timeline-section li {
+    font-size: 0.85rem;
+    color: var(--sl-color-gray-2);
+    margin-bottom: 0.2rem;
+  }
+</style>

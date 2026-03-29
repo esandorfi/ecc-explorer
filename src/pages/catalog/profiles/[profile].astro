@@ -1,0 +1,66 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import ProfileJourney from '../../../components/ProfileJourney.astro';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const catalogPath = path.join(process.cwd(), 'src/content/generated/catalog.json');
+let catalog = { skills: [], commands: [], agents: [], profiles: [] };
+if (fs.existsSync(catalogPath)) {
+  catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
+}
+
+export function getStaticPaths() {
+  const cp = path.join(process.cwd(), 'src/content/generated/catalog.json');
+  let cat = { profiles: [] };
+  if (fs.existsSync(cp)) {
+    cat = JSON.parse(fs.readFileSync(cp, 'utf8'));
+  }
+  return cat.profiles.map((p: any) => ({
+    params: { profile: p.id },
+    props: { profile: p },
+  }));
+}
+
+const { profile } = Astro.props;
+
+// Build tool lookup map
+const toolLookup = new Map();
+for (const s of catalog.skills) toolLookup.set(`skill:${s.slug}`, { name: s.name, slug: s.slug, category: 'skill' });
+for (const a of catalog.agents) toolLookup.set(`agent:${a.slug}`, { name: a.name, slug: a.slug, category: 'agent' });
+for (const c of catalog.commands) toolLookup.set(`command:${c.slug}`, { name: c.name, slug: c.slug, category: 'command' });
+---
+
+<StarlightPage
+  frontmatter={{
+    title: `${profile.label} Workflow`,
+    description: profile.description,
+  }}
+>
+  <p class="page-intro">
+    A recommended workflow for the <strong>{profile.label}</strong> role, showing which tools to use and in what order.
+  </p>
+
+  <ProfileJourney profile={profile} toolLookup={toolLookup} />
+
+  <div class="profile-back">
+    <a href="/catalog/profiles/">&larr; All Profiles</a>
+  </div>
+</StarlightPage>
+
+<style>
+  .page-intro {
+    color: var(--sl-color-gray-2);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+  }
+  .profile-back {
+    margin-top: 1rem;
+  }
+  .profile-back a {
+    color: var(--sl-color-accent);
+    text-decoration: none;
+    font-size: 0.9rem;
+  }
+  .profile-back a:hover { text-decoration: underline; }
+</style>

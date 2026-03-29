@@ -1,0 +1,39 @@
+---
+import CatalogCard from './CatalogCard.astro';
+
+interface CatalogItem {
+  name: string;
+  description: string;
+  slug: string;
+  category: 'skill' | 'command' | 'agent';
+  model?: string;
+  origin?: string;
+}
+
+interface Props {
+  items: CatalogItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="catalog-grid">
+  {items.map((item) => (
+    <CatalogCard
+      name={item.name}
+      description={item.description}
+      slug={item.slug}
+      category={item.category}
+      model={item.model}
+      origin={item.origin}
+    />
+  ))}
+</div>
+
+<style>
+  .catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+  }
+</style>

@@ -1,0 +1,43 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import DomainNav from '../../../components/DomainNav.astro';
+import DomainGroupGrid from '../../../components/DomainGroupGrid.astro';
+import CatalogFilter from '../../../components/CatalogFilter.astro';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const catalogPath = path.join(process.cwd(), 'src/content/generated/catalog.json');
+let catalog = { skills: [], commands: [], agents: [], domains: [], profiles: [] };
+if (fs.existsSync(catalogPath)) {
+  catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
+}
+
+const allItems = [
+  ...catalog.skills.map((s: any) => ({ ...s, category: 'skill' as const })),
+  ...catalog.agents.map((a: any) => ({ ...a, category: 'agent' as const })),
+  ...catalog.commands.map((c: any) => ({ ...c, category: 'command' as const })),
+];
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Browse by Workflow',
+    description: 'Explore ECC tools organized by workflow stage - from planning to verification.',
+  }}
+>
+  <p class="page-intro">
+    Tools grouped by where they fit in your development workflow. Each domain represents a stage - from planning through implementation, review, verification, and learning.
+  </p>
+
+  <DomainNav domains={catalog.domains} />
+  <CatalogFilter totalCount={allItems.length} />
+  <DomainGroupGrid items={allItems} domains={catalog.domains} />
+</StarlightPage>
+
+<style>
+  .page-intro {
+    color: var(--sl-color-gray-2);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+  }
+</style>

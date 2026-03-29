@@ -1,0 +1,72 @@
+---
+title: Installation
+description: Install Everything Claude Code in your project.
+---
+
+## Quick Install
+
+The fastest way to get started is the one-line installer:
+
+```bash
+# Install with your language profile
+npx ecc-universal typescript   # or: python, golang, rust, java, kotlin, swift, php, perl, cpp
+```
+
+This selectively installs agents, skills, hooks, rules, and commands relevant to your stack.
+
+## Manual Install via npm
+
+```bash
+npm install -g ecc-universal
+ecc typescript
+```
+
+## From Source
+
+```bash
+git clone https://github.com/affaan-m/everything-claude-code.git
+cd everything-claude-code
+
+# Run the installer
+bash install.sh        # macOS/Linux
+# or
+powershell install.ps1 # Windows
+```
+
+## What Gets Installed
+
+The selective install system uses manifest-driven resolution. Based on your language profile, it installs:
+
+| Component | Location | Example |
+|-----------|----------|---------|
+| **Agents** | `agents/` | `typescript-reviewer.md`, `build-error-resolver.md` |
+| **Skills** | `~/.claude/skills/` | `tdd-workflow/`, `python-patterns/` |
+| **Rules** | `~/.claude/rules/` | `common/`, `typescript/`, `python/` |
+| **Commands** | `~/.claude/commands/` | `/tdd`, `/code-review`, `/build-fix` |
+| **Hooks** | `~/.claude/hooks.json` | Pre/post tool hooks, session hooks |
+
+## Profiles
+
+Available install profiles:
+
+- **`full`** - Everything (all languages, all agents, all skills)
+- **`typescript`** - TypeScript/JavaScript ecosystem
+- **`python`** - Python ecosystem (Django, Flask, FastAPI)
+- **`golang`** - Go ecosystem
+- **`rust`** - Rust ecosystem
+- **`java`** - Java/Spring Boot ecosystem
+- **`kotlin`** - Kotlin/Android/KMP ecosystem
+- **`swift`** - Swift/SwiftUI ecosystem
+- **`php`** - PHP/Laravel ecosystem
+- **`perl`** - Perl ecosystem
+- **`cpp`** - C++ ecosystem
+
+## Verify Installation
+
+```bash
+# Check what was installed
+npx ecc --list
+
+# Run the doctor to verify
+npx ecc --doctor
+```

@@ -1,0 +1,98 @@
+---
+import TimelineEntry from './TimelineEntry.astro';
+import fs from 'node:fs';
+import path from 'node:path';
+
+// Parse CHANGELOG.md at build time from ECC source
+const eccRoot = process.env.ECC_ROOT
+  ? path.resolve(process.env.ECC_ROOT)
+  : path.resolve(process.cwd(), '.ecc');
+const changelogPath = path.join(eccRoot, 'CHANGELOG.md');
+let versions: Array<{
+  version: string;
+  date: string;
+  highlights: string[];
+  sections: Array<{ title: string; items: string[] }>;
+}> = [];
+
+if (fs.existsSync(changelogPath)) {
+  const raw = fs.readFileSync(changelogPath, 'utf8');
+  const lines = raw.split('\n');
+
+  let current: (typeof versions)[0] | null = null;
+  let currentSection: { title: string; items: string[] } | null = null;
+
+  for (const line of lines) {
+    // Version header: ## 1.9.0 - 2026-03-20
+    const versionMatch = line.match(/^## (\d+\.\d+\.\d+)\s*-\s*(.+)/);
+    if (versionMatch) {
+      if (current) versions.push(current);
+      current = {
+        version: versionMatch[1],
+        date: versionMatch[2].trim(),
+        highlights: [],
+        sections: [],
+      };
+      currentSection = null;
+      continue;
+    }
+
+    if (!current) continue;
+
+    // Section header: ### Highlights, ### New Agents, etc.
+    const sectionMatch = line.match(/^### (.+)/);
+    if (sectionMatch) {
+      const title = sectionMatch[1].trim();
+      if (title === 'Highlights') {
+        currentSection = { title: 'Highlights', items: current.highlights };
+      } else {
+        currentSection = { title, items: [] };
+        current.sections.push(currentSection);
+      }
+      continue;
+    }
+
+    // List item
+    const itemMatch = line.match(/^- (.+)/);
+    if (itemMatch && currentSection) {
+      if (currentSection.title === 'Highlights') {
+        current.highlights.push(itemMatch[1]);
+      } else {
+        currentSection.items.push(itemMatch[1]);
+      }
+    }
+  }
+
+  if (current) versions.push(current);
+}
+---
+
+<div class="timeline">
+  {versions.map((v) => (
+    <TimelineEntry
+      version={v.version}
+      date={v.date}
+      highlights={v.highlights}
+      sections={v.sections}
+    />
+  ))}
+  {versions.length === 0 && (
+    <p>No changelog entries found. Run the sync script first.</p>
+  )}
+</div>
+
+<style>
+  .timeline {
+    position: relative;
+    padding-left: 0.5rem;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--sl-color-gray-5);
+  }
+</style>

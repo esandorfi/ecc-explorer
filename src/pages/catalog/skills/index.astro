@@ -1,0 +1,58 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import CatalogFilter from '../../../components/CatalogFilter.astro';
+import CatalogGrid from '../../../components/CatalogGrid.astro';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const catalogPath = path.join(process.cwd(), 'src/content/generated/catalog.json');
+let catalog = { skills: [], commands: [], agents: [] };
+if (fs.existsSync(catalogPath)) {
+  catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
+}
+
+const items = catalog.skills
+  .map((s: any) => ({ ...s, category: 'skill' as const }))
+  .sort((a: any, b: any) => a.name.localeCompare(b.name));
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Skills',
+    description: 'Browse all ECC skills - workflow definitions and domain knowledge.',
+  }}
+>
+  <div class="catalog-tabs">
+    <a href="/catalog/" class="tab">All</a>
+    <a href="/catalog/skills/" class="tab active">Skills ({items.length})</a>
+    <a href="/catalog/commands/" class="tab">Commands ({catalog.commands.length})</a>
+    <a href="/catalog/agents/" class="tab">Agents ({catalog.agents.length})</a>
+  </div>
+
+  <CatalogFilter totalCount={items.length} />
+  <CatalogGrid items={items} />
+</StarlightPage>
+
+<style>
+  .catalog-tabs {
+    display: flex;
+    gap: 0.25rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--sl-color-gray-5);
+  }
+  .tab {
+    padding: 0.6rem 1.2rem;
+    text-decoration: none;
+    color: var(--sl-color-gray-2);
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .tab:hover { color: var(--sl-color-white); }
+  .tab.active {
+    color: var(--sl-color-accent);
+    border-bottom-color: var(--sl-color-accent);
+  }
+</style>

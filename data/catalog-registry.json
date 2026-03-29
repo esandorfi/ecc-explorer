@@ -1,0 +1,417 @@
+{
+  "version": 1,
+  "domains": [
+    {
+      "id": "planning",
+      "label": "Planning & Architecture",
+      "icon": "puzzle",
+      "description": "Tools for designing systems, decomposing features, and recording architectural decisions before writing code.",
+      "order": 1
+    },
+    {
+      "id": "implementation",
+      "label": "Implementation",
+      "icon": "rocket",
+      "description": "Tools for writing code with quality - test-driven development, language patterns, and framework best practices.",
+      "order": 2
+    },
+    {
+      "id": "review",
+      "label": "Review & Quality",
+      "icon": "approve-check",
+      "description": "Tools for reviewing code quality, security, and language-specific best practices before merging.",
+      "order": 3
+    },
+    {
+      "id": "verification",
+      "label": "Verification & Build",
+      "icon": "setting",
+      "description": "Tools for fixing build errors, running verification loops, and ensuring code compiles and passes checks.",
+      "order": 4
+    },
+    {
+      "id": "eval",
+      "label": "Evaluation & Benchmarks",
+      "icon": "open-book",
+      "description": "Tools for measuring agent quality, running evaluations, and tracking pass@k metrics over time.",
+      "order": 5
+    },
+    {
+      "id": "learning",
+      "label": "Learning & Evolution",
+      "icon": "star",
+      "description": "Tools for extracting patterns from sessions, evolving skills, and onboarding to new codebases.",
+      "order": 6
+    },
+    {
+      "id": "language",
+      "label": "Language & Framework",
+      "icon": "laptop",
+      "description": "Language-specific patterns, testing strategies, and framework best practices that activate based on your stack.",
+      "order": 7
+    }
+  ],
+  "tools": {
+    "command:plan": {
+      "domain": "planning",
+      "triggerQuestion": "I need to build something complex - where do I start?",
+      "input": { "context": "Product requirements, feature spec, or problem description", "prerequisites": ["git repository"] },
+      "output": { "artifact": "Structured implementation plan with phases, dependencies, and success criteria", "format": "markdown in conversation" },
+      "relatedTools": ["agent:planner", "agent:architect", "skill:blueprint"],
+      "profileRelevance": ["junior-dev", "senior-dev", "architect"]
+    },
+    "agent:planner": {
+      "domain": "planning",
+      "triggerQuestion": "How should I break this feature down into manageable steps?",
+      "input": { "context": "Requirements or feature description", "prerequisites": ["codebase to analyze"] },
+      "output": { "artifact": "Phase-by-phase implementation plan with file-level detail", "format": "structured markdown" },
+      "relatedTools": ["command:plan", "agent:architect"],
+      "profileRelevance": ["senior-dev", "architect"]
+    },
+    "agent:architect": {
+      "domain": "planning",
+      "triggerQuestion": "What's the right system design for this? What are the trade-offs?",
+      "input": { "context": "Feature requirements, scale expectations, integration points", "prerequisites": ["existing codebase or greenfield spec"] },
+      "output": { "artifact": "Architecture proposal with trade-off analysis, component design, and ADR", "format": "structured markdown" },
+      "relatedTools": ["command:plan", "agent:planner", "skill:architecture-decision-records"],
+      "profileRelevance": ["architect", "senior-dev"]
+    },
+    "skill:architecture-decision-records": {
+      "domain": "planning",
+      "triggerQuestion": "We chose technology X over Y - how do I document why?",
+      "input": { "context": "Decision context, alternatives considered, constraints", "prerequisites": [] },
+      "output": { "artifact": "ADR document (docs/adr/NNNN-title.md) with context, decision, and consequences", "format": "markdown file" },
+      "relatedTools": ["agent:architect"],
+      "profileRelevance": ["architect", "senior-dev"]
+    },
+    "skill:blueprint": {
+      "domain": "planning",
+      "triggerQuestion": "This project will take multiple sessions - how do I plan across them?",
+      "input": { "context": "Large project scope, multi-session work", "prerequisites": [] },
+      "output": { "artifact": "Multi-session construction plan with checkpoints", "format": "markdown" },
+      "relatedTools": ["command:plan", "agent:planner"],
+      "profileRelevance": ["senior-dev", "architect"]
+    },
+    "skill:agentic-engineering": {
+      "domain": "planning",
+      "triggerQuestion": "My team uses AI agents daily - how should we structure our workflow?",
+      "input": { "context": "Team structure, AI tooling setup", "prerequisites": [] },
+      "output": { "artifact": "Process guidelines for eval-first execution, task decomposition, model routing", "format": "knowledge/guidance" },
+      "relatedTools": ["skill:ai-first-engineering", "skill:eval-harness"],
+      "profileRelevance": ["architect", "qa-lead"]
+    },
+    "skill:ai-first-engineering": {
+      "domain": "planning",
+      "triggerQuestion": "How should code review change when AI writes most of the code?",
+      "input": { "context": "Team adopting AI-assisted development", "prerequisites": [] },
+      "output": { "artifact": "Review process guidelines focused on system behavior over syntax", "format": "knowledge/guidance" },
+      "relatedTools": ["skill:agentic-engineering"],
+      "profileRelevance": ["architect", "qa-lead"]
+    },
+
+    "command:tdd": {
+      "domain": "implementation",
+      "triggerQuestion": "I need to implement a feature - how do I do it test-first?",
+      "input": { "context": "Feature requirements or bug description", "prerequisites": ["test framework configured"] },
+      "output": { "artifact": "Test suite + implementation code following RED-GREEN-REFACTOR", "format": "code files" },
+      "relatedTools": ["agent:tdd-guide", "skill:tdd-workflow"],
+      "profileRelevance": ["junior-dev", "senior-dev"]
+    },
+    "agent:tdd-guide": {
+      "domain": "implementation",
+      "triggerQuestion": "Walk me through writing tests first, then implementing.",
+      "input": { "context": "Feature to implement or bug to fix", "prerequisites": ["test framework"] },
+      "output": { "artifact": "Guided test-first implementation with 80%+ coverage", "format": "code files + test files" },
+      "relatedTools": ["command:tdd", "skill:tdd-workflow"],
+      "profileRelevance": ["junior-dev", "senior-dev"]
+    },
+    "skill:tdd-workflow": {
+      "domain": "implementation",
+      "triggerQuestion": "What's the right TDD process? RED-GREEN-REFACTOR - how exactly?",
+      "input": { "context": "Any development task", "prerequisites": [] },
+      "output": { "artifact": "TDD methodology guidance: write failing test, make it pass, refactor", "format": "knowledge/guidance" },
+      "relatedTools": ["command:tdd", "agent:tdd-guide"],
+      "profileRelevance": ["junior-dev", "senior-dev"]
+    },
+    "skill:python-patterns": {
+      "domain": "language",
+      "triggerQuestion": "What's the Pythonic way to write this? How should I structure my Python code?",
+      "input": { "context": "Python code being written or reviewed", "prerequisites": [] },
+      "output": { "artifact": "Guidance on idioms, type hints, error handling, concurrency, packaging", "format": "knowledge/guidance" },
+      "relatedTools": ["skill:python-testing", "agent:python-reviewer"],
+      "profileRelevance": ["junior-dev", "senior-dev"]
+    },
+    "skill:python-testing": {
+      "domain": "language",
+      "triggerQuestion": "How do I set up pytest properly? What fixtures and patterns should I use?",
+      "input": { "context": "Python project needing test infrastructure", "prerequisites": ["pytest installed"] },
+      "output": { "artifact": "Test architecture guidance: fixtures, parametrize, mocking, async tests", "format": "knowledge/guidance" },
+      "relatedTools": ["skill:python-patterns", "skill:tdd-workflow"],
+      "profileRelevance": ["junior-dev", "senior-dev"]
+    },
+    "skill:coding-standards": {
+      "domain": "language",
+      "triggerQuestion": "What are the coding standards for TypeScript/React/Node.js?",
+      "input": { "context": "TypeScript/JavaScript project", "prerequisites": [] },
+      "output": { "artifact": "Standards for immutability, error handling, React patterns, Node.js patterns", "format": "knowledge/guidance" },
+      "relatedTools": ["agent:typescript-reviewer"],
+      "profileRelevance": ["junior-dev", "senior-dev"]
+    },
+    "skill:frontend-patterns": {
+      "domain": "implementation",
+      "triggerQuestion": "What are the best practices for building this UI component?",
+      "input": { "context": "Frontend feature development", "prerequisites": [] },
+      "output": { "artifact": "Component patterns, state management, accessibility guidelines", "format": "knowledge/guidance" },
+      "relatedTools": ["skill:coding-standards"],
+      "profileRelevance": ["junior-dev", "senior-dev"]
+    },
+    "skill:backend-patterns": {
+      "domain": "implementation",
+      "triggerQuestion": "How should I structure my API endpoints and data layer?",
+      "input": { "context": "Backend service development", "prerequisites": [] },
+      "output": { "artifact": "API design, data access patterns, error handling guidelines", "format": "knowledge/guidance" },
+      "relatedTools": ["skill:api-design", "skill:database-migrations"],
+      "profileRelevance": ["junior-dev", "senior-dev"]
+    },
+    "skill:api-design": {
+      "domain": "implementation",
+      "triggerQuestion": "How should I design this REST/GraphQL API?",
+      "input": { "context": "API requirements and data models", "prerequisites": [] },
+      "output": { "artifact": "API design patterns, versioning, error responses, pagination", "format": "knowledge/guidance" },
+      "relatedTools": ["skill:backend-patterns"],
+      "profileRelevance": ["senior-dev", "architect"]
+    },
+
+    "command:code-review": {
+      "domain": "review",
+      "triggerQuestion": "Is my code ready to merge? What issues should I fix?",
+      "input": { "context": "Uncommitted or staged code changes", "prerequisites": ["git repository with changes"] },
+      "output": { "artifact": "Review report with severity-ranked issues and approval verdict", "format": "structured markdown" },
+      "relatedTools": ["agent:code-reviewer", "command:tdd"],
+      "profileRelevance": ["junior-dev", "senior-dev"]
+    },
+    "agent:code-reviewer": {
+      "domain": "review",
+      "triggerQuestion": "Review this code for security, quality, and best practices.",
+      "input": { "context": "Code diff or file changes", "prerequisites": ["code changes to review"] },
+      "output": { "artifact": "Issue list filtered by >80% confidence, severity matrix, verdict", "format": "structured markdown" },
+      "relatedTools": ["command:code-review", "agent:security-reviewer"],
+      "profileRelevance": ["senior-dev"]
+    },
+    "agent:python-reviewer": {
+      "domain": "review",
+      "triggerQuestion": "Review my Python code for security, type hints, and Pythonic patterns.",
+      "input": { "context": "Python code changes", "prerequisites": ["Python project"] },
+      "output": { "artifact": "Python-specific review: security (bandit), type hints (mypy), PEP 8 (ruff)", "format": "structured markdown" },
+      "relatedTools": ["skill:python-patterns", "command:code-review"],
+      "profileRelevance": ["senior-dev"]
+    },
+    "agent:typescript-reviewer": {
+      "domain": "review",
+      "triggerQuestion": "Review my TypeScript code for type safety, async correctness, and security.",
+      "input": { "context": "TypeScript/JavaScript code changes", "prerequisites": ["TypeScript project"] },
+      "output": { "artifact": "TS-specific review: type safety, async patterns, React/Next.js, Node.js", "format": "structured markdown" },
+      "relatedTools": ["skill:coding-standards", "command:code-review"],
+      "profileRelevance": ["senior-dev"]
+    },
+    "agent:security-reviewer": {
+      "domain": "review",
+      "triggerQuestion": "Is this code secure? What vulnerabilities should I worry about?",
+      "input": { "context": "Code changes with potential security implications", "prerequisites": [] },
+      "output": { "artifact": "Security analysis: injection, auth, XSS, CSRF, secrets, dependencies", "format": "structured markdown" },
+      "relatedTools": ["agent:code-reviewer", "skill:security-review"],
+      "profileRelevance": ["senior-dev", "architect"]
+    },
+    "skill:security-review": {
+      "domain": "review",
+      "triggerQuestion": "What security checklist should I follow for this code?",
+      "input": { "context": "Code requiring security assessment", "prerequisites": [] },
+      "output": { "artifact": "Security checklist: OWASP top 10, auth, input validation, secrets", "format": "knowledge/guidance" },
+      "relatedTools": ["agent:security-reviewer"],
+      "profileRelevance": ["senior-dev", "architect"]
+    },
+
+    "command:build-fix": {
+      "domain": "verification",
+      "triggerQuestion": "My build is failing - fix the errors one at a time.",
+      "input": { "context": "Build/type errors in terminal output", "prerequisites": ["project with build command"] },
+      "output": { "artifact": "Minimal fixes for each error, no refactoring or architecture changes", "format": "code edits" },
+      "relatedTools": ["agent:build-error-resolver"],
+      "profileRelevance": ["junior-dev", "senior-dev"]
+    },
+    "agent:build-error-resolver": {
+      "domain": "verification",
+      "triggerQuestion": "Fix this build error with the smallest possible change.",
+      "input": { "context": "Compiler/build error messages", "prerequisites": ["build system configured"] },
+      "output": { "artifact": "Type annotations, null checks, import fixes - strictly no refactoring", "format": "code edits" },
+      "relatedTools": ["command:build-fix"],
+      "profileRelevance": ["junior-dev", "senior-dev"]
+    },
+    "skill:verification-loop": {
+      "domain": "verification",
+      "triggerQuestion": "Run all checks before I submit this PR - build, types, lint, tests, security.",
+      "input": { "context": "Code ready for final verification", "prerequisites": ["build, lint, test commands configured"] },
+      "output": { "artifact": "6-phase verification report: build, types, lint, tests, security, diff", "format": "structured report" },
+      "relatedTools": ["command:build-fix", "command:code-review"],
+      "profileRelevance": ["junior-dev", "senior-dev"]
+    },
+    "skill:ai-regression-testing": {
+      "domain": "verification",
+      "triggerQuestion": "How do I prevent AI-generated code from breaking existing functionality?",
+      "input": { "context": "AI-assisted codebase with regression concerns", "prerequisites": [] },
+      "output": { "artifact": "Regression testing strategy for AI-generated code changes", "format": "knowledge/guidance" },
+      "relatedTools": ["skill:eval-harness", "skill:verification-loop"],
+      "profileRelevance": ["qa-lead", "senior-dev"]
+    },
+
+    "command:eval": {
+      "domain": "eval",
+      "triggerQuestion": "How well is my AI agent performing? Define evals and measure.",
+      "input": { "context": "Agent tasks to evaluate", "prerequisites": ["eval definitions or task descriptions"] },
+      "output": { "artifact": "Eval results with pass@k metrics, cost, time, consistency scores", "format": "structured report" },
+      "relatedTools": ["skill:eval-harness", "skill:agent-eval"],
+      "profileRelevance": ["qa-lead", "senior-dev"]
+    },
+    "skill:eval-harness": {
+      "domain": "eval",
+      "triggerQuestion": "How do I set up evaluation-driven development? What metrics matter?",
+      "input": { "context": "AI-assisted workflow needing quality measurement", "prerequisites": [] },
+      "output": { "artifact": "Eval framework: capability evals, regression evals, grader types, pass@k", "format": "knowledge/guidance" },
+      "relatedTools": ["command:eval", "skill:agent-eval"],
+      "profileRelevance": ["qa-lead", "architect"]
+    },
+    "skill:agent-eval": {
+      "domain": "eval",
+      "triggerQuestion": "How do I compare Claude Code vs Aider vs Codex on my tasks?",
+      "input": { "context": "YAML task definitions with success criteria", "prerequisites": ["eval task files"] },
+      "output": { "artifact": "Comparative results: pass rate, cost, time per agent", "format": "eval report" },
+      "relatedTools": ["skill:eval-harness", "command:eval"],
+      "profileRelevance": ["qa-lead", "architect"]
+    },
+    "skill:benchmark": {
+      "domain": "eval",
+      "triggerQuestion": "How do I benchmark my application's performance?",
+      "input": { "context": "Application with performance requirements", "prerequisites": [] },
+      "output": { "artifact": "Performance benchmarking strategy and measurement approach", "format": "knowledge/guidance" },
+      "relatedTools": ["skill:eval-harness"],
+      "profileRelevance": ["senior-dev"]
+    },
+
+    "skill:continuous-learning": {
+      "domain": "learning",
+      "triggerQuestion": "How can Claude learn from this session for next time?",
+      "input": { "context": "Session transcript with patterns to extract", "prerequisites": ["completed work session"] },
+      "output": { "artifact": "Learned skills saved to ~/.claude/skills/learned/", "format": "skill markdown files" },
+      "relatedTools": ["skill:codebase-onboarding"],
+      "profileRelevance": ["senior-dev"]
+    },
+    "skill:codebase-onboarding": {
+      "domain": "learning",
+      "triggerQuestion": "I just cloned this repo - help me understand the codebase.",
+      "input": { "context": "New or unfamiliar repository", "prerequisites": ["git repository"] },
+      "output": { "artifact": "Codebase overview: structure, patterns, key files, conventions", "format": "knowledge/guidance" },
+      "relatedTools": ["skill:continuous-learning"],
+      "profileRelevance": ["junior-dev", "senior-dev"]
+    },
+
+    "skill:golang-patterns": {
+      "domain": "language",
+      "triggerQuestion": "What's idiomatic Go for this? How should I structure my Go code?",
+      "input": { "context": "Go code being written or reviewed", "prerequisites": [] },
+      "output": { "artifact": "Go idioms, error handling, interfaces, concurrency patterns", "format": "knowledge/guidance" },
+      "relatedTools": ["agent:go-reviewer"],
+      "profileRelevance": ["junior-dev", "senior-dev"]
+    },
+    "skill:rust-patterns": {
+      "domain": "language",
+      "triggerQuestion": "How do I handle ownership/borrowing here? What's the Rustic approach?",
+      "input": { "context": "Rust code being written or reviewed", "prerequisites": [] },
+      "output": { "artifact": "Ownership patterns, error handling, trait design, async Rust", "format": "knowledge/guidance" },
+      "relatedTools": ["agent:rust-reviewer"],
+      "profileRelevance": ["junior-dev", "senior-dev"]
+    },
+    "skill:kotlin-patterns": {
+      "domain": "language",
+      "triggerQuestion": "What's the idiomatic Kotlin way? Coroutines, flows, multiplatform?",
+      "input": { "context": "Kotlin/Android/KMP code", "prerequisites": [] },
+      "output": { "artifact": "Kotlin idioms, coroutines, sealed classes, KMP patterns", "format": "knowledge/guidance" },
+      "relatedTools": ["agent:kotlin-reviewer"],
+      "profileRelevance": ["junior-dev", "senior-dev"]
+    },
+    "skill:django-patterns": {
+      "domain": "language",
+      "triggerQuestion": "What's the Django way to build this? Models, views, forms?",
+      "input": { "context": "Django project development", "prerequisites": [] },
+      "output": { "artifact": "Django ORM, class-based views, forms, middleware patterns", "format": "knowledge/guidance" },
+      "relatedTools": ["skill:python-patterns", "skill:django-security"],
+      "profileRelevance": ["junior-dev", "senior-dev"]
+    },
+    "skill:springboot-patterns": {
+      "domain": "language",
+      "triggerQuestion": "How should I structure my Spring Boot application?",
+      "input": { "context": "Spring Boot/Java project", "prerequisites": [] },
+      "output": { "artifact": "Spring Boot architecture, dependency injection, JPA, security patterns", "format": "knowledge/guidance" },
+      "relatedTools": ["agent:java-reviewer"],
+      "profileRelevance": ["junior-dev", "senior-dev"]
+    },
+    "skill:laravel-patterns": {
+      "domain": "language",
+      "triggerQuestion": "What's the Laravel way? Eloquent, middleware, services?",
+      "input": { "context": "Laravel/PHP project", "prerequisites": [] },
+      "output": { "artifact": "Laravel architecture, Eloquent, service layer, queue patterns", "format": "knowledge/guidance" },
+      "relatedTools": ["skill:laravel-security"],
+      "profileRelevance": ["junior-dev", "senior-dev"]
+    }
+  },
+  "profiles": [
+    {
+      "id": "junior-dev",
+      "label": "Junior Developer",
+      "description": "New to the team or to AI-assisted development. Follows the full workflow step by step, relying on commands for guidance.",
+      "workflowSteps": [
+        { "order": 1, "toolRef": "command:plan", "action": "Create an implementation plan before writing any code" },
+        { "order": 2, "toolRef": "command:tdd", "action": "Write tests first, then implement to make them pass" },
+        { "order": 3, "toolRef": "command:code-review", "action": "Get a quality and security review" },
+        { "order": 4, "toolRef": "command:build-fix", "action": "Fix any build or type errors" },
+        { "order": 5, "toolRef": "skill:verification-loop", "action": "Run the full verification loop before PR" }
+      ]
+    },
+    {
+      "id": "senior-dev",
+      "label": "Senior Developer",
+      "description": "Experienced developer who selectively uses tools. Prefers language-specific reviewers and eval-driven workflows.",
+      "workflowSteps": [
+        { "order": 1, "toolRef": "command:plan", "action": "Plan complex features; skip for small tasks" },
+        { "order": 2, "toolRef": "command:eval", "action": "Define success criteria before implementing" },
+        { "order": 3, "toolRef": "command:tdd", "action": "Implement with tests" },
+        { "order": 4, "toolRef": "agent:python-reviewer", "action": "Get language-specific review (or typescript-reviewer)" },
+        { "order": 5, "toolRef": "skill:verification-loop", "action": "Verify build, types, lint, tests, security" },
+        { "order": 6, "toolRef": "command:eval", "action": "Check pass@k metrics meet threshold" }
+      ]
+    },
+    {
+      "id": "architect",
+      "label": "Architect / Tech Lead",
+      "description": "Designs systems, makes technology decisions, and sets team standards. Focuses on planning, ADRs, and process.",
+      "workflowSteps": [
+        { "order": 1, "toolRef": "agent:architect", "action": "Analyze requirements and design system architecture" },
+        { "order": 2, "toolRef": "skill:architecture-decision-records", "action": "Document architectural decisions with rationale" },
+        { "order": 3, "toolRef": "command:plan", "action": "Break down into implementable phases" },
+        { "order": 4, "toolRef": "skill:agentic-engineering", "action": "Set up team workflow for AI-assisted development" },
+        { "order": 5, "toolRef": "skill:eval-harness", "action": "Define evaluation criteria for the project" }
+      ]
+    },
+    {
+      "id": "qa-lead",
+      "label": "QA Lead",
+      "description": "Owns quality and evaluation. Defines evals, tracks metrics, ensures regression coverage.",
+      "workflowSteps": [
+        { "order": 1, "toolRef": "command:eval", "action": "Define capability and regression evals" },
+        { "order": 2, "toolRef": "skill:eval-harness", "action": "Set up eval framework with graders" },
+        { "order": 3, "toolRef": "skill:agent-eval", "action": "Compare agent performance on tasks" },
+        { "order": 4, "toolRef": "skill:ai-regression-testing", "action": "Ensure AI changes don't break existing features" },
+        { "order": 5, "toolRef": "command:eval", "action": "Generate eval report with pass@k metrics" }
+      ]
+    }
+  ]
+}

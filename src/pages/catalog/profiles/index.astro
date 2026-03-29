@@ -1,0 +1,78 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const catalogPath = path.join(process.cwd(), 'src/content/generated/catalog.json');
+let catalog = { profiles: [] };
+if (fs.existsSync(catalogPath)) {
+  catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
+}
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Browse by Profile',
+    description: 'Find the right workflow for your role - Junior Dev, Senior Dev, Architect, or QA Lead.',
+  }}
+>
+  <p class="page-intro">
+    Different roles use ECC tools differently. Pick your profile to see a recommended workflow with the tools that matter most for your role.
+  </p>
+
+  <div class="profile-grid">
+    {catalog.profiles.map((profile: any) => (
+      <a href={`/catalog/profiles/${profile.id}/`} class="profile-card">
+        <h3 class="profile-name">{profile.label}</h3>
+        <p class="profile-desc">{profile.description}</p>
+        <span class="profile-steps">{profile.workflowSteps.length} workflow steps</span>
+      </a>
+    ))}
+  </div>
+</StarlightPage>
+
+<style>
+  .page-intro {
+    color: var(--sl-color-gray-2);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+  }
+  .profile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+  .profile-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.5rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.75rem;
+    text-decoration: none;
+    color: inherit;
+    background: var(--sl-color-bg-nav);
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .profile-card:hover {
+    border-color: var(--sl-color-accent);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  }
+  .profile-name {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--sl-color-white);
+  }
+  .profile-desc {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--sl-color-gray-2);
+    line-height: 1.4;
+  }
+  .profile-steps {
+    font-size: 0.8rem;
+    color: var(--sl-color-accent);
+    font-weight: 500;
+  }
+</style>

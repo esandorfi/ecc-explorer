@@ -1,0 +1,113 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import DomainNav from '../../../components/DomainNav.astro';
+import ToolIOCard from '../../../components/ToolIOCard.astro';
+import CatalogFilter from '../../../components/CatalogFilter.astro';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const catalogPath = path.join(process.cwd(), 'src/content/generated/catalog.json');
+let catalog = { skills: [], commands: [], agents: [], domains: [], profiles: [] };
+if (fs.existsSync(catalogPath)) {
+  catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
+}
+
+export function getStaticPaths() {
+  const catalogPath2 = path.join(process.cwd(), 'src/content/generated/catalog.json');
+  let cat = { domains: [] };
+  if (fs.existsSync(catalogPath2)) {
+    cat = JSON.parse(fs.readFileSync(catalogPath2, 'utf8'));
+  }
+  return cat.domains.map((d: any) => ({
+    params: { domain: d.id },
+    props: { domain: d },
+  }));
+}
+
+const { domain } = Astro.props;
+
+const allItems = [
+  ...catalog.skills.map((s: any) => ({ ...s, category: 'skill' as const })),
+  ...catalog.agents.map((a: any) => ({ ...a, category: 'agent' as const })),
+  ...catalog.commands.map((c: any) => ({ ...c, category: 'command' as const })),
+];
+
+const domainItems = allItems
+  .filter((item) => item.domain === domain.id)
+  .sort((a, b) => a.name.localeCompare(b.name));
+
+const useCaseMap: Record<string, string> = {
+  planning: '/guides/use-cases/planning/',
+  implementation: '/guides/use-cases/implementation/',
+  review: '/guides/use-cases/review/',
+  verification: '/guides/use-cases/verification/',
+  eval: '/guides/use-cases/eval/',
+};
+const useCaseLink = useCaseMap[domain.id];
+---
+
+<StarlightPage
+  frontmatter={{
+    title: domain.label,
+    description: domain.description,
+  }}
+>
+  <DomainNav domains={catalog.domains} activeDomain={domain.id} />
+
+  <p class="domain-desc">{domain.description}</p>
+
+  {useCaseLink && (
+    <a href={useCaseLink} class="use-case-link">
+      View use case scenarios for {domain.label} &rarr;
+    </a>
+  )}
+
+  <CatalogFilter totalCount={domainItems.length} showModelFilter />
+
+  <div class="domain-items-grid">
+    {domainItems.map((item) => (
+      <ToolIOCard
+        name={item.name}
+        description={item.description}
+        slug={item.slug}
+        category={item.category}
+        domain={item.domain}
+        model={item.model}
+        triggerQuestion={item.triggerQuestion}
+        input={item.input}
+        output={item.output}
+        relatedTools={item.relatedTools}
+      />
+    ))}
+  </div>
+
+  {domainItems.length === 0 && (
+    <p class="empty">No tools registered in this domain yet.</p>
+  )}
+</StarlightPage>
+
+<style>
+  .domain-desc {
+    font-size: 0.95rem;
+    color: var(--sl-color-gray-2);
+    margin-bottom: 1rem;
+  }
+  .use-case-link {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+    color: var(--sl-color-accent);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .use-case-link:hover { text-decoration: underline; }
+  .domain-items-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 0.75rem;
+  }
+  .empty {
+    color: var(--sl-color-gray-3);
+    font-style: italic;
+  }
+</style>

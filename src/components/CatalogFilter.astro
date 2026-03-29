@@ -1,0 +1,121 @@
+---
+interface Props {
+  totalCount: number;
+  showModelFilter?: boolean;
+}
+
+const { totalCount, showModelFilter = false } = Astro.props;
+---
+
+<div class="catalog-filter" id="catalog-filter">
+  <div class="filter-row">
+    <input
+      type="text"
+      id="catalog-search"
+      class="filter-input"
+      placeholder="Search by name or description..."
+      autocomplete="off"
+    />
+    <span class="filter-count" id="catalog-count">
+      {totalCount} items
+    </span>
+  </div>
+  {showModelFilter && (
+    <div class="filter-row">
+      <select id="catalog-model-filter" class="filter-select">
+        <option value="">All models</option>
+        <option value="opus">Opus</option>
+        <option value="sonnet">Sonnet</option>
+        <option value="haiku">Haiku</option>
+      </select>
+    </div>
+  )}
+</div>
+
+<script>
+  function initFilter() {
+    const search = document.getElementById('catalog-search') as HTMLInputElement;
+    const count = document.getElementById('catalog-count');
+    const modelFilter = document.getElementById('catalog-model-filter') as HTMLSelectElement | null;
+    const cards = document.querySelectorAll<HTMLElement>('.catalog-card');
+
+    if (!search || !count || cards.length === 0) return;
+
+    let debounceTimer: ReturnType<typeof setTimeout>;
+
+    function filterCards() {
+      const query = search.value.toLowerCase().trim();
+      const model = modelFilter?.value || '';
+      let visible = 0;
+
+      cards.forEach((card) => {
+        const name = card.dataset.name || '';
+        const desc = card.dataset.description || '';
+        const cardModel = card.dataset.model || '';
+
+        const matchesSearch = !query || name.includes(query) || desc.includes(query);
+        const matchesModel = !model || cardModel === model;
+
+        if (matchesSearch && matchesModel) {
+          card.style.display = '';
+          visible++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      count!.textContent = `${visible} of ${cards.length} items`;
+    }
+
+    search.addEventListener('input', () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(filterCards, 200);
+    });
+
+    modelFilter?.addEventListener('change', filterCards);
+  }
+
+  // Run on page load and after Astro view transitions
+  initFilter();
+  document.addEventListener('astro:after-swap', initFilter);
+</script>
+
+<style>
+  .catalog-filter {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+  .filter-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .filter-input {
+    flex: 1;
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.5rem;
+    background: var(--sl-color-bg-nav);
+    color: var(--sl-color-white);
+    font-size: 0.9rem;
+  }
+  .filter-input:focus {
+    outline: none;
+    border-color: var(--sl-color-accent);
+  }
+  .filter-select {
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.5rem;
+    background: var(--sl-color-bg-nav);
+    color: var(--sl-color-white);
+    font-size: 0.9rem;
+  }
+  .filter-count {
+    font-size: 0.85rem;
+    color: var(--sl-color-gray-3);
+    white-space: nowrap;
+  }
+</style>

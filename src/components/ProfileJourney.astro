@@ -1,0 +1,142 @@
+---
+interface WorkflowStep {
+  order: number;
+  toolRef: string;
+  action: string;
+}
+
+interface Profile {
+  id: string;
+  label: string;
+  description: string;
+  workflowSteps: WorkflowStep[];
+}
+
+interface CatalogItem {
+  name: string;
+  slug: string;
+  category: string;
+}
+
+interface Props {
+  profile: Profile;
+  toolLookup: Map<string, CatalogItem>;
+}
+
+const { profile, toolLookup } = Astro.props;
+const steps = [...profile.workflowSteps].sort((a, b) => a.order - b.order);
+---
+
+<div class="journey">
+  <div class="journey-header">
+    <h2 class="journey-title">{profile.label}</h2>
+    <p class="journey-description">{profile.description}</p>
+  </div>
+
+  <div class="journey-steps">
+    {steps.map((step, i) => {
+      const tool = toolLookup.get(step.toolRef);
+      const [cat, slug] = step.toolRef.split(':');
+      const href = tool ? `/catalog/${cat}s/${slug}/` : '#';
+      return (
+        <div class="journey-step">
+          <div class="step-number">{step.order}</div>
+          <div class="step-content">
+            <p class="step-action">{step.action}</p>
+            <a href={href} class="step-tool">
+              <span class="step-tool-badge">{cat}</span>
+              <span class="step-tool-name">{tool?.name || slug}</span>
+            </a>
+          </div>
+          {i < steps.length - 1 && <div class="step-connector"></div>}
+        </div>
+      );
+    })}
+  </div>
+</div>
+
+<style>
+  .journey {
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.75rem;
+    overflow: hidden;
+    margin-bottom: 2rem;
+  }
+  .journey-header {
+    padding: 1.25rem;
+    background: var(--sl-color-bg-nav);
+    border-bottom: 1px solid var(--sl-color-gray-5);
+  }
+  .journey-title {
+    margin: 0 0 0.25rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--sl-color-white);
+  }
+  .journey-description {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--sl-color-gray-2);
+  }
+  .journey-steps {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+  }
+  .journey-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    position: relative;
+  }
+  .step-number {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--sl-color-accent);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+  .step-content {
+    flex: 1;
+    padding-bottom: 1.25rem;
+  }
+  .step-action {
+    margin: 0 0 0.35rem;
+    font-size: 0.9rem;
+    color: var(--sl-color-white);
+    font-weight: 500;
+  }
+  .step-tool {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    text-decoration: none;
+    font-size: 0.8rem;
+    color: var(--sl-color-accent);
+  }
+  .step-tool:hover {
+    text-decoration: underline;
+  }
+  .step-tool-badge {
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    padding: 0.1rem 0.35rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--sl-color-accent) 15%, transparent);
+  }
+  .step-connector {
+    position: absolute;
+    left: 0.95rem;
+    top: 2rem;
+    bottom: 0;
+    width: 2px;
+    background: var(--sl-color-gray-5);
+  }
+</style>

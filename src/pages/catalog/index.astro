@@ -1,0 +1,64 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import CatalogFilter from '../../components/CatalogFilter.astro';
+import CatalogGrid from '../../components/CatalogGrid.astro';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const catalogPath = path.join(process.cwd(), 'src/content/generated/catalog.json');
+let catalog = { skills: [], commands: [], agents: [] };
+if (fs.existsSync(catalogPath)) {
+  catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
+}
+
+const allItems = [
+  ...catalog.skills.map((s: any) => ({ ...s, category: 'skill' as const })),
+  ...catalog.agents.map((a: any) => ({ ...a, category: 'agent' as const })),
+  ...catalog.commands.map((c: any) => ({ ...c, category: 'command' as const })),
+].sort((a, b) => a.name.localeCompare(b.name));
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Catalog',
+    description: 'Browse all ECC skills, commands, and agents.',
+    template: 'splash',
+  }}
+>
+  <div class="catalog-tabs">
+    <a href="/catalog/" class="tab active">All ({allItems.length})</a>
+    <a href="/catalog/skills/" class="tab">Skills ({catalog.skills.length})</a>
+    <a href="/catalog/commands/" class="tab">Commands ({catalog.commands.length})</a>
+    <a href="/catalog/agents/" class="tab">Agents ({catalog.agents.length})</a>
+  </div>
+
+  <CatalogFilter totalCount={allItems.length} />
+  <CatalogGrid items={allItems} />
+</StarlightPage>
+
+<style>
+  .catalog-tabs {
+    display: flex;
+    gap: 0.25rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--sl-color-gray-5);
+    padding-bottom: 0;
+  }
+  .tab {
+    padding: 0.6rem 1.2rem;
+    text-decoration: none;
+    color: var(--sl-color-gray-2);
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .tab:hover {
+    color: var(--sl-color-white);
+  }
+  .tab.active {
+    color: var(--sl-color-accent);
+    border-bottom-color: var(--sl-color-accent);
+  }
+</style>

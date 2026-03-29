@@ -1,0 +1,103 @@
+---
+interface Props {
+  type: 'command' | 'skill' | 'agent';
+  whenToUse: string[];
+  characteristics: string[];
+  examples: { name: string; slug: string }[];
+}
+
+const { type, whenToUse, characteristics, examples } = Astro.props;
+
+const colors: Record<string, string> = {
+  command: 'var(--sl-color-blue)',
+  skill: 'var(--sl-color-green)',
+  agent: 'var(--sl-color-purple)',
+};
+
+const labels: Record<string, string> = {
+  command: 'Command',
+  skill: 'Skill',
+  agent: 'Agent',
+};
+---
+
+<div class="decision-card" style={`--card-accent: ${colors[type]}`}>
+  <div class="decision-header">
+    <span class="decision-type">{labels[type]}</span>
+  </div>
+
+  <div class="decision-section">
+    <h4 class="decision-label">When to use</h4>
+    <ul class="decision-list">
+      {whenToUse.map((item) => <li>{item}</li>)}
+    </ul>
+  </div>
+
+  <div class="decision-section">
+    <h4 class="decision-label">Characteristics</h4>
+    <ul class="decision-list">
+      {characteristics.map((item) => <li>{item}</li>)}
+    </ul>
+  </div>
+
+  <div class="decision-section">
+    <h4 class="decision-label">Examples</h4>
+    <div class="decision-examples">
+      {examples.map((ex) => (
+        <a href={`/catalog/${type}s/${ex.slug}/`} class="decision-example">{ex.name}</a>
+      ))}
+    </div>
+  </div>
+</div>
+
+<style>
+  .decision-card {
+    border: 1px solid var(--sl-color-gray-5);
+    border-top: 3px solid var(--card-accent);
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+    background: var(--sl-color-bg-nav);
+  }
+  .decision-header {
+    margin-bottom: 1rem;
+  }
+  .decision-type {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--card-accent);
+  }
+  .decision-section {
+    margin-bottom: 0.75rem;
+  }
+  .decision-label {
+    margin: 0 0 0.35rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--sl-color-gray-3);
+  }
+  .decision-list {
+    margin: 0;
+    padding-left: 1.1rem;
+    font-size: 0.85rem;
+    color: var(--sl-color-gray-1);
+    line-height: 1.5;
+  }
+  .decision-examples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .decision-example {
+    font-size: 0.8rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 0.25rem;
+    background: color-mix(in srgb, var(--card-accent) 10%, transparent);
+    color: var(--card-accent);
+    text-decoration: none;
+  }
+  .decision-example:hover {
+    background: color-mix(in srgb, var(--card-accent) 20%, transparent);
+  }
+</style>

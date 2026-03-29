@@ -1,0 +1,56 @@
+---
+interface Domain {
+  id: string;
+  label: string;
+  icon?: string;
+}
+
+interface Props {
+  domains: Domain[];
+  activeDomain?: string;
+  baseUrl?: string;
+}
+
+const { domains, activeDomain, baseUrl = '/catalog/domains' } = Astro.props;
+---
+
+<nav class="domain-nav" aria-label="Domain navigation">
+  <a href={`${baseUrl}/`} class:list={['domain-pill', { active: !activeDomain }]}>
+    All
+  </a>
+  {domains.map((d) => (
+    <a href={`${baseUrl}/${d.id}/`} class:list={['domain-pill', { active: activeDomain === d.id }]}>
+      {d.label}
+    </a>
+  ))}
+</nav>
+
+<style>
+  .domain-nav {
+    display: flex;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+  .domain-pill {
+    padding: 0.4rem 0.9rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    border-radius: 999px;
+    text-decoration: none;
+    border: 1px solid var(--sl-color-gray-5);
+    color: var(--sl-color-gray-2);
+    background: transparent;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .domain-pill:hover {
+    border-color: var(--sl-color-accent);
+    color: var(--sl-color-white);
+  }
+  .domain-pill.active {
+    background: var(--sl-color-accent);
+    border-color: var(--sl-color-accent);
+    color: white;
+  }
+</style>

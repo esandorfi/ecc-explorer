@@ -1,0 +1,98 @@
+---
+interface Props {
+  name: string;
+  description: string;
+  slug: string;
+  category: 'skill' | 'command' | 'agent';
+  model?: string;
+  origin?: string;
+}
+
+const { name, description, slug, category, model, origin } = Astro.props;
+
+const categoryColors: Record<string, string> = {
+  skill: 'var(--sl-color-green)',
+  command: 'var(--sl-color-blue)',
+  agent: 'var(--sl-color-purple)',
+};
+
+const modelColors: Record<string, string> = {
+  opus: 'var(--sl-color-orange)',
+  sonnet: 'var(--sl-color-blue)',
+  haiku: 'var(--sl-color-green)',
+};
+
+const href = `/catalog/${category}s/${slug}/`;
+---
+
+<a
+  href={href}
+  class="catalog-card"
+  data-name={name.toLowerCase()}
+  data-description={description.toLowerCase()}
+  data-category={category}
+  data-model={model || ''}
+>
+  <div class="card-header">
+    <span class="card-badge" style={`--badge-color: ${categoryColors[category]}`}>
+      {category}
+    </span>
+    {model && (
+      <span class="card-badge" style={`--badge-color: ${modelColors[model] || 'var(--sl-color-gray-3)'}`}>
+        {model}
+      </span>
+    )}
+  </div>
+  <h3 class="card-title">{name}</h3>
+  <p class="card-description">{description}</p>
+</a>
+
+<style>
+  .catalog-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.25rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.75rem;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    background: var(--sl-color-bg-nav);
+  }
+  .catalog-card:hover {
+    border-color: var(--sl-color-accent);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  }
+  .card-header {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .card-badge {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--badge-color) 15%, transparent);
+    color: var(--badge-color);
+  }
+  .card-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--sl-color-white);
+  }
+  .card-description {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--sl-color-gray-2);
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+</style>

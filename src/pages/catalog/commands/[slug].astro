@@ -1,0 +1,70 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const commands = await getCollection('commands');
+  return commands.map((entry) => ({
+    params: { slug: entry.data.slug || entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<StarlightPage
+  frontmatter={{
+    title: entry.data.name,
+    description: entry.data.description,
+  }}
+>
+  <div class="detail-meta">
+    <span class="meta-badge command-badge">Command</span>
+  </div>
+  <p class="detail-description">{entry.data.description}</p>
+  <hr />
+  <div class="detail-content">
+    <Content />
+  </div>
+  <div class="detail-back">
+    <a href="/catalog/commands/">&larr; Back to Commands</a>
+  </div>
+</StarlightPage>
+
+<style>
+  .detail-meta {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  .meta-badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+  }
+  .command-badge {
+    background: color-mix(in srgb, var(--sl-color-blue) 15%, transparent);
+    color: var(--sl-color-blue);
+  }
+  .detail-description {
+    font-size: 1.1rem;
+    color: var(--sl-color-gray-2);
+    margin-bottom: 1.5rem;
+  }
+  .detail-content { margin-top: 1.5rem; }
+  .detail-back {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--sl-color-gray-5);
+  }
+  .detail-back a {
+    color: var(--sl-color-accent);
+    text-decoration: none;
+  }
+  .detail-back a:hover { text-decoration: underline; }
+</style>

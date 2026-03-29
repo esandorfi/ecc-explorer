@@ -1,0 +1,59 @@
+/* ECC Explorer - Custom Starlight Overrides */
+
+/* Brand accent */
+:root {
+  --sl-color-accent-low: #1a1a4e;
+  --sl-color-accent: #6366f1;
+  --sl-color-accent-high: #c7d2fe;
+}
+
+/* Slightly softer background */
+:root[data-theme='dark'] {
+  --sl-color-bg: #0f0f17;
+  --sl-color-bg-nav: #16161f;
+}
+
+/* Catalog grid responsive tweaks */
+@media (max-width: 600px) {
+  .catalog-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Catalog tab styles - shared across catalog pages */
+.catalog-tabs {
+  display: flex;
+  gap: 0.25rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--sl-color-gray-5);
+}
+
+/* Content area improvements */
+.sl-markdown-content h2 {
+  margin-top: 2rem;
+}
+
+/* Hero stats on landing page */
+.hero-stats {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 2rem 0;
+}
+
+.hero-stat {
+  text-align: center;
+}
+
+.hero-stat .number {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--sl-color-accent);
+}
+
+.hero-stat .label {
+  font-size: 0.85rem;
+  color: var(--sl-color-gray-3);
+}

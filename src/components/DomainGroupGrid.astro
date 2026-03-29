@@ -1,0 +1,141 @@
+---
+import ToolIOCard from './ToolIOCard.astro';
+
+interface CatalogItem {
+  name: string;
+  description: string;
+  slug: string;
+  category: 'skill' | 'command' | 'agent';
+  domain?: string | null;
+  model?: string;
+  triggerQuestion?: string | null;
+  input?: { context: string; prerequisites: string[] } | null;
+  output?: { artifact: string; format: string } | null;
+  relatedTools?: string[];
+}
+
+interface Domain {
+  id: string;
+  label: string;
+  description: string;
+  order: number;
+}
+
+interface Props {
+  items: CatalogItem[];
+  domains: Domain[];
+}
+
+const { items, domains } = Astro.props;
+
+const sortedDomains = [...domains].sort((a, b) => a.order - b.order);
+
+const grouped = new Map<string, CatalogItem[]>();
+const uncategorized: CatalogItem[] = [];
+
+for (const item of items) {
+  if (item.domain) {
+    const list = grouped.get(item.domain) || [];
+    list.push(item);
+    grouped.set(item.domain, list);
+  } else {
+    uncategorized.push(item);
+  }
+}
+---
+
+{sortedDomains.map((domain) => {
+  const domainItems = grouped.get(domain.id) || [];
+  if (domainItems.length === 0) return null;
+  return (
+    <details class="domain-group" open>
+      <summary class="domain-header">
+        <h2 class="domain-title">{domain.label}</h2>
+        <span class="domain-count">{domainItems.length} tools</span>
+      </summary>
+      <p class="domain-description">{domain.description}</p>
+      <div class="domain-grid">
+        {domainItems.sort((a, b) => a.name.localeCompare(b.name)).map((item) => (
+          <ToolIOCard
+            name={item.name}
+            description={item.description}
+            slug={item.slug}
+            category={item.category}
+            domain={item.domain}
+            model={item.model}
+            triggerQuestion={item.triggerQuestion}
+            input={item.input}
+            output={item.output}
+            relatedTools={item.relatedTools}
+          />
+        ))}
+      </div>
+    </details>
+  );
+})}
+
+{uncategorized.length > 0 && (
+  <details class="domain-group">
+    <summary class="domain-header">
+      <h2 class="domain-title">Other</h2>
+      <span class="domain-count">{uncategorized.length} tools</span>
+    </summary>
+    <p class="domain-description">Tools not yet assigned to a workflow domain.</p>
+    <div class="domain-grid">
+      {uncategorized.sort((a, b) => a.name.localeCompare(b.name)).map((item) => (
+        <ToolIOCard
+          name={item.name}
+          description={item.description}
+          slug={item.slug}
+          category={item.category}
+          triggerQuestion={item.triggerQuestion}
+          input={item.input}
+          output={item.output}
+        />
+      ))}
+    </div>
+  </details>
+)}
+
+<style>
+  .domain-group {
+    margin-bottom: 2rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.75rem;
+    overflow: hidden;
+  }
+  .domain-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    background: var(--sl-color-bg-nav);
+  }
+  .domain-header:hover {
+    background: color-mix(in srgb, var(--sl-color-bg-nav) 90%, var(--sl-color-accent));
+  }
+  .domain-title {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--sl-color-white);
+  }
+  .domain-count {
+    font-size: 0.8rem;
+    color: var(--sl-color-gray-3);
+    margin-left: auto;
+  }
+  .domain-description {
+    margin: 0;
+    padding: 0 1.25rem 0.75rem;
+    font-size: 0.85rem;
+    color: var(--sl-color-gray-2);
+  }
+  .domain-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 0.75rem;
+    padding: 0 1.25rem 1.25rem;
+  }
+</style>
