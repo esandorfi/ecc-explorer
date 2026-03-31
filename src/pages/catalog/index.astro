@@ -2,6 +2,7 @@
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import CatalogFilter from '../../components/CatalogFilter.astro';
 import CatalogGrid from '../../components/CatalogGrid.astro';
+import { withBase } from '../../utils/base';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -26,10 +27,10 @@ const allItems = [
   }}
 >
   <div class="catalog-tabs">
-    <a href="/catalog/" class="tab active">All ({allItems.length})</a>
-    <a href="/catalog/skills/" class="tab">Skills ({catalog.skills.length})</a>
-    <a href="/catalog/commands/" class="tab">Commands ({catalog.commands.length})</a>
-    <a href="/catalog/agents/" class="tab">Agents ({catalog.agents.length})</a>
+    <a href={withBase('/catalog/')} class="tab active">All ({allItems.length})</a>
+    <a href={withBase('/catalog/skills/')} class="tab">Skills ({catalog.skills.length})</a>
+    <a href={withBase('/catalog/commands/')} class="tab">Commands ({catalog.commands.length})</a>
+    <a href={withBase('/catalog/agents/')} class="tab">Agents ({catalog.agents.length})</a>
   </div>
 
   <CatalogFilter totalCount={allItems.length} />

@@ -1,6 +1,7 @@
 ---
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { getCollection, render } from 'astro:content';
+import { withBase } from '../../../utils/base';
 
 export async function getStaticPaths() {
   const skills = await getCollection('skills');
@@ -33,7 +34,7 @@ const sourceUrl = `https://github.com/affaan-m/everything-claude-code/blob/main/
     <Content />
   </div>
   <div class="detail-back">
-    <a href="/catalog/skills/">&larr; Back to Skills</a>
+    <a href={withBase('/catalog/skills/')}>&larr; Back to Skills</a>
   </div>
 </StarlightPage>
 

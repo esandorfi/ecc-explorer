@@ -1,4 +1,6 @@
 ---
+import { withBase } from '../utils/base';
+
 interface Props {
   name: string;
   description: string;
@@ -22,7 +24,7 @@ const modelColors: Record<string, string> = {
   haiku: 'var(--sl-color-green)',
 };
 
-const href = `/catalog/${category}s/${slug}/`;
+const href = withBase(`/catalog/${category}s/${slug}/`);
 ---
 
 <a

@@ -1,5 +1,6 @@
 ---
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { withBase } from '../../../utils/base';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -22,7 +23,7 @@ if (fs.existsSync(catalogPath)) {
 
   <div class="profile-grid">
     {catalog.profiles.map((profile: any) => (
-      <a href={`/catalog/profiles/${profile.id}/`} class="profile-card">
+      <a href={withBase(`/catalog/profiles/${profile.id}/`)} class="profile-card">
         <h3 class="profile-name">{profile.label}</h3>
         <p class="profile-desc">{profile.description}</p>
         <span class="profile-steps">{profile.workflowSteps.length} workflow steps</span>

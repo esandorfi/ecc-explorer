@@ -1,6 +1,7 @@
 ---
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import ProfileJourney from '../../../components/ProfileJourney.astro';
+import { withBase } from '../../../utils/base';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -44,7 +45,7 @@ for (const c of catalog.commands) toolLookup.set(`command:${c.slug}`, { name: c.
   <ProfileJourney profile={profile} toolLookup={toolLookup} />
 
   <div class="profile-back">
-    <a href="/catalog/profiles/">&larr; All Profiles</a>
+    <a href={withBase('/catalog/profiles/')}>&larr; All Profiles</a>
   </div>
 </StarlightPage>
 

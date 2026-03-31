@@ -1,6 +1,7 @@
 ---
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { getCollection, render } from 'astro:content';
+import { withBase } from '../../../utils/base';
 
 export async function getStaticPaths() {
   const agents = await getCollection('agents');
@@ -60,7 +61,7 @@ try {
     <Content />
   </div>
   <div class="detail-back">
-    <a href="/catalog/agents/">&larr; Back to Agents</a>
+    <a href={withBase('/catalog/agents/')}>&larr; Back to Agents</a>
   </div>
 </StarlightPage>
 

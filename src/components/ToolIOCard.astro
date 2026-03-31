@@ -1,4 +1,6 @@
 ---
+import { withBase } from '../utils/base';
+
 interface Props {
   name: string;
   description: string;
@@ -20,7 +22,7 @@ const categoryColors: Record<string, string> = {
   agent: 'var(--sl-color-purple)',
 };
 
-const href = `/catalog/${category}s/${slug}/`;
+const href = withBase(`/catalog/${category}s/${slug}/`);
 ---
 
 <a href={href} class="tool-io-card" data-name={name.toLowerCase()} data-description={description.toLowerCase()} data-category={category} data-domain={domain || ''} data-model={model || ''}>

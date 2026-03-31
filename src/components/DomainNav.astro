@@ -1,4 +1,6 @@
 ---
+import { withBase } from '../utils/base';
+
 interface Domain {
   id: string;
   label: string;
@@ -12,14 +14,15 @@ interface Props {
 }
 
 const { domains, activeDomain, baseUrl = '/catalog/domains' } = Astro.props;
+const resolvedBase = withBase(baseUrl);
 ---
 
 <nav class="domain-nav" aria-label="Domain navigation">
-  <a href={`${baseUrl}/`} class:list={['domain-pill', { active: !activeDomain }]}>
+  <a href={`${resolvedBase}/`} class:list={['domain-pill', { active: !activeDomain }]}>
     All
   </a>
   {domains.map((d) => (
-    <a href={`${baseUrl}/${d.id}/`} class:list={['domain-pill', { active: activeDomain === d.id }]}>
+    <a href={`${resolvedBase}/${d.id}/`} class:list={['domain-pill', { active: activeDomain === d.id }]}>
       {d.label}
     </a>
   ))}

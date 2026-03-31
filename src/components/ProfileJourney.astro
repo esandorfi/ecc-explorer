@@ -1,4 +1,6 @@
 ---
+import { withBase } from '../utils/base';
+
 interface WorkflowStep {
   order: number;
   toolRef: string;
@@ -37,7 +39,7 @@ const steps = [...profile.workflowSteps].sort((a, b) => a.order - b.order);
     {steps.map((step, i) => {
       const tool = toolLookup.get(step.toolRef);
       const [cat, slug] = step.toolRef.split(':');
-      const href = tool ? `/catalog/${cat}s/${slug}/` : '#';
+      const href = tool ? withBase(`/catalog/${cat}s/${slug}/`) : '#';
       return (
         <div class="journey-step">
           <div class="step-number">{step.order}</div>

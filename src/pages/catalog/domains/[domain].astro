@@ -3,6 +3,7 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import DomainNav from '../../../components/DomainNav.astro';
 import ToolIOCard from '../../../components/ToolIOCard.astro';
 import CatalogFilter from '../../../components/CatalogFilter.astro';
+import { withBase } from '../../../utils/base';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -37,11 +38,11 @@ const domainItems = allItems
   .sort((a, b) => a.name.localeCompare(b.name));
 
 const useCaseMap: Record<string, string> = {
-  planning: '/guides/use-cases/planning/',
-  implementation: '/guides/use-cases/implementation/',
-  review: '/guides/use-cases/review/',
-  verification: '/guides/use-cases/verification/',
-  eval: '/guides/use-cases/eval/',
+  planning: withBase('/guides/use-cases/planning/'),
+  implementation: withBase('/guides/use-cases/implementation/'),
+  review: withBase('/guides/use-cases/review/'),
+  verification: withBase('/guides/use-cases/verification/'),
+  eval: withBase('/guides/use-cases/eval/'),
 };
 const useCaseLink = useCaseMap[domain.id];
 ---

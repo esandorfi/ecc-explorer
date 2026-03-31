@@ -1,4 +1,6 @@
 ---
+import { withBase } from '../utils/base';
+
 interface Props {
   type: 'command' | 'skill' | 'agent';
   whenToUse: string[];
@@ -44,7 +46,7 @@ const labels: Record<string, string> = {
     <h4 class="decision-label">Examples</h4>
     <div class="decision-examples">
       {examples.map((ex) => (
-        <a href={`/catalog/${type}s/${ex.slug}/`} class="decision-example">{ex.name}</a>
+        <a href={withBase(`/catalog/${type}s/${ex.slug}/`)} class="decision-example">{ex.name}</a>
       ))}
     </div>
   </div>
